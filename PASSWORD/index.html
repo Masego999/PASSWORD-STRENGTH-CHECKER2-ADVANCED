@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h2>Password strength checker</h2>
+      <p>Cybersecurity tool — real-time analysis & recommendations</p>
+    </div>
+
+    <div class="input-row">
+      <div class="pwd-wrap">
+        <input type="password" id="pwd" placeholder="Type a password to analyse..."
+          oninput="analyse()" autocomplete="off" />
+        <button class="toggle" onclick="toggleVis()" id="tog">show</button>
+      </div>
+    </div>
+
+    <div class="meter">
+      <div class="meter-fill" id="meter-fill"></div>
+    </div>
+
+    <div class="score-row">
+      <span class="score-label" id="score-label">—</span>
+      <span class="score-sub" id="score-sub">Enter a password above</span>
+    </div>
+
+    <div class="checks" id="checks"></div>
+
+    <div class="tips" id="tips-box" style="display:none;">
+      <h4>Suggestions to improve</h4>
+      <div id="tips"></div>
+    </div>
+
+    <div class="entropy-row" id="entropy-row" style="display:none;">
+      <div class="stat">
+        <div class="stat-lbl">Entropy (bits)</div>
+        <div class="stat-val" id="e-entropy">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">Crack time (estimate)</div>
+        <div class="stat-val" id="e-crack">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">Character pool</div>
+        <div class="stat-val" id="e-pool">—</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
